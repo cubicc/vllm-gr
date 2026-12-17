@@ -921,6 +921,7 @@ def test_prefill_all_eos_and_layout_validation():
     assert len(_completed(runner.state)) == 4
 
 
+@pytest.mark.l2
 def test_last_stage_skips_kv_reorder_kernel_launches(monkeypatch):
     from vllm_gr.v1.worker.cuda import beam_search_runner as runner_mod
 
@@ -976,6 +977,7 @@ def test_last_stage_skips_kv_reorder_kernel_launches(monkeypatch):
         torch.testing.assert_close(pool.unshared_value, value, rtol=0, atol=0)
 
 
+@pytest.mark.l2
 @pytest.mark.parametrize("capture_graph", [False, True], ids=["eager", "graph"])
 def test_identity_parent_mapping_skips_kv_reorder_copy(capture_graph):
     runner = _runtime(steps=6, stops=(99,))
@@ -1051,6 +1053,7 @@ def test_identity_parent_mapping_skips_kv_reorder_copy(capture_graph):
         torch.testing.assert_close(pool.unshared_value, expected_v, rtol=0, atol=0)
 
 
+@pytest.mark.l2
 def test_partial_survival_identity_vs_shifted_parents():
     # Surviving prefix [0, 1] with dead [2, 3] is identity; surviving [1, 2] shifts to [0, 1].
     runner = _runtime(steps=4, stops=(99,))

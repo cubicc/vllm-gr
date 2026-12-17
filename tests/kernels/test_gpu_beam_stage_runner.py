@@ -992,6 +992,7 @@ def test_sliced_head_selection_can_capture_projection_and_repair(monkeypatch, to
             assert torch.equal(got, want)
 
 
+@pytest.mark.l2
 def test_fixed_width_sample_forwards_is_last_stage_to_beam_advance(monkeypatch):
     n = 3
     owner = runtime(n=n)
